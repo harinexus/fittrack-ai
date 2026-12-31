@@ -2,8 +2,21 @@ import axios from 'axios'
 
 export const TOKEN_STORAGE_KEY = 'fittrack_access_token'
 
-const apiBaseUrl =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
+function resolveApiBaseUrl(): string {
+  const configured = import.meta.env.VITE_API_BASE_URL
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('.trycloudflare.com') &&
+    (!configured ||
+      configured.includes('localhost') ||
+      configured.includes('127.0.0.1'))
+  ) {
+    return '/api/v1'
+  }
+  return configured || 'http://localhost:8000/api/v1'
+}
+
+const apiBaseUrl = resolveApiBaseUrl()
 
 export const apiClient = axios.create({
   baseURL: apiBaseUrl,
