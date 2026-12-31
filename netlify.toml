@@ -4,11 +4,11 @@
   publish = "dist"
 
 [build.environment]
-  VITE_API_BASE_URL = "https://reported-powers-shine-peter.trycloudflare.com/api/v1"
+  VITE_API_BASE_URL = "https://structure-rare-courier-resume.trycloudflare.com/api/v1"
 
 [[redirects]]
   from = "/api/*"
-  to = "https://reported-powers-shine-peter.trycloudflare.com/api/:splat"
+  to = "https://structure-rare-courier-resume.trycloudflare.com/api/:splat"
   status = 200
   force = true
 
