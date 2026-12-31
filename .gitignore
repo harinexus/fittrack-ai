@@ -25,3 +25,4 @@ frontend/.vite/
 .idea/
 .DS_Store
 Thumbs.db
+.netlify/
