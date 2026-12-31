@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +21,17 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
+
+    @field_validator("database_url", "test_database_url", mode="before")
+    @classmethod
+    def normalize_psycopg_scheme(cls, value: str) -> str:
+        if isinstance(value, str):
+            trimmed = value.strip()
+            if trimmed.startswith("postgres://"):
+                return "postgresql+psycopg://" + trimmed[len("postgres://") :]
+            if trimmed.startswith("postgresql://"):
+                return "postgresql+psycopg://" + trimmed[len("postgresql://") :]
+        return value
 
     model_config = SettingsConfigDict(
         env_file=".env",
