@@ -1,0 +1,35 @@
+[project]
+name = "fittrack-ai-backend"
+version = "0.1.0"
+description = "FitTrack AI - Intelligent Fitness, Nutrition and Lifestyle Management System Backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.3",
+    "alembic>=1.14.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "pwdlib[argon2]>=0.2.1",
+    "pyjwt>=2.10.0",
+    "email-validator>=2.2.0",
+    "numpy>=2.1.0",
+    "google-genai>=1.0.0",
+    "apscheduler>=3.10.4,<4.0",
+    "opencv-python-headless>=4.10.0",
+    "python-multipart>=0.0.12",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "edge-tts>=7.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.28.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+pythonpath = ["."]
