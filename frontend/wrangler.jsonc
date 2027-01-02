@@ -1,0 +1,28 @@
+{
+  "name": "fittrack-ai",
+  "main": "./worker/index.js",
+  "compatibility_date": "2027-01-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vpc_services": [
+    {
+      "binding": "BACKEND_VPC",
+      "service_id": "01a2d4c8-3340-7571-87eb-1226c896c734",
+      "remote": true
+    }
+  ],
+  "vars": {
+    "BACKEND_URL": ""
+  }
+}

@@ -4,11 +4,11 @@
   publish = "dist"
 
 [build.environment]
-  VITE_API_BASE_URL = "https://structure-rare-courier-resume.trycloudflare.com/api/v1"
+  VITE_API_BASE_URL = "https://fittrack-ai.harinx2005.workers.dev/api/v1"
 
 [[redirects]]
   from = "/api/*"
-  to = "https://structure-rare-courier-resume.trycloudflare.com/api/:splat"
+  to = "https://fittrack-ai.harinx2005.workers.dev/api/:splat"
   status = 200
   force = true
 

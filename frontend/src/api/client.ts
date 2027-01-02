@@ -6,7 +6,10 @@ function resolveApiBaseUrl(): string {
   const configured = import.meta.env.VITE_API_BASE_URL
   const host = typeof window !== 'undefined' ? window.location.hostname : ''
   if (
-    (host.endsWith('.trycloudflare.com') || host.endsWith('.netlify.app')) &&
+    (host.endsWith('.trycloudflare.com') ||
+      host.endsWith('.netlify.app') ||
+      host.endsWith('.workers.dev') ||
+      host.endsWith('.pages.dev')) &&
     (!configured ||
       configured.includes('localhost') ||
       configured.includes('127.0.0.1'))
